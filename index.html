@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a2b1a">
+<title>Speurtocht</title>
+<link rel="manifest" href="manifest.json">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap');
+
+:root {
+  --green-dark: #0f1f0f;
+  --green-mid: #1a2b1a;
+  --green-card: #243324;
+  --green-border: #2e4a2e;
+  --green-accent: #4a9a4a;
+  --green-bright: #7ecf7e;
+  --green-text: #b8e0b8;
+  --cream: #f5f0e8;
+  --cream-dark: #e8e0d0;
+  --amber: #e8a030;
+  --amber-light: #f5c060;
+  --red: #d04040;
+  --white: #ffffff;
+  --font-display: 'Nunito', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--green-dark);
+  color: var(--green-text);
+  overflow: hidden;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; flex-direction: column; height: 100dvh; height: 100vh; overflow: hidden; }
+.screen.active { display: flex; }
+
+/* ── HOME ── */
+#home {
+  background: var(--green-mid);
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 40px 24px;
+}
+
+.home-logo {
+  font-family: var(--font-display);
+  font-size: 56px;
+  margin-bottom: 8px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+.home-title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--green-bright);
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.home-sub {
+  font-size: 14px;
+  color: var(--green-accent);
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.home-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: var(--r);
+  border: none;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: transform 0.1s, opacity 0.1s;
+}
+.home-btn:active { transform: scale(0.97); }
+
+.btn-play {
+  background: var(--green-accent);
+  color: var(--green-dark);
+}
+
+.btn-make {
+  background: var(--green-card);
+  color: var(--green-bright);
+  border: 1px solid var(--green-border);
+}
+
+.btn-load {
+  background: transparent;
+  color: var(--green-accent);
+  border: 1px solid var(--green-border);
+  font-size: 15px;
+  padding: 14px;
+}
+
+/* ── MAKER ── */
+#maker {
+  background: var(--cream);
+  color: #2a2a1a;
+}
+
+.maker-header {
+  background: var(--green-mid);
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--green-bright);
+  padding: 4px;
+}
+
+.maker-header-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--green-bright);
+  flex: 1;
+}
+
+.save-btn {
+  background: var(--green-accent);
+  color: var(--green-dark);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.maker-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+.field-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6a7a5a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+.field-label:first-child { margin-top: 0; }
+
+input[type=text], textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #d0c8b0;
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: 15px;
+  background: white;
+  color: #2a2a1a;
+  outline: none;
+}
+input[type=text]:focus, textarea:focus, select:focus {
+  border-color: var(--green-accent);
+}
+textarea { resize: vertical; min-height: 80px; }
+
+.checkpoint-maker {
+  background: white;
+  border: 1.5px solid #d0c8b0;
+  border-radius: var(--r);
+  padding: 14px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.checkpoint-maker-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cp-num-badge {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--green-accent);
+  color: var(--green-dark);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.cp-maker-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: #2a2a1a;
+  flex: 1;
+}
+
+.del-cp-btn {
+  background: #fee0e0;
+  border: none;
+  border-radius: 6px;
+  color: var(--red);
+  font-size: 16px;
+  width: 28px; height: 28px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.gps-btn {
+  background: var(--green-accent);
+  color: var(--green-dark);
+  border: none;
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  width: 100%;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.gps-status {
+  font-size: 12px;
+  color: #6a7a5a;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.photo-picker {
+  border: 2px dashed #c0b898;
+  border-radius: var(--r-sm);
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.photo-picker img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+.photo-picker-label {
+  font-size: 13px;
+  color: #8a9a7a;
+}
+.photo-picker input {
+  position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer;
+}
+
+.puzzle-type-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ptype-btn {
+  padding: 10px;
+  border: 1.5px solid #d0c8b0;
+  border-radius: var(--r-sm);
+  background: white;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a6a4a;
+  cursor: pointer;
+  text-align: center;
+}
+.ptype-btn.active {
+  border-color: var(--green-accent);
+  background: #e8f5e8;
+  color: #2a5a2a;
+}
+
+.add-cp-btn {
+  width: 100%;
+  padding: 14px;
+  background: #e8f0e0;
+  border: 2px dashed #a0b890;
+  border-radius: var(--r);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--green-accent);
+  cursor: pointer;
+  margin-bottom: 80px;
+}
+
+/* ── PLAYER - NAV ── */
+#player-nav {
+  background: var(--green-dark);
+  position: relative;
+}
+
+.player-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px 20px 12px;
+  flex-shrink: 0;
+  z-index: 2;
+}
+
+.cp-info { }
+.cp-info-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.cp-info-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--green-bright);
+  max-width: 200px;
+  line-height: 1.2;
+}
+
+.dist-display {
+  text-align: right;
+}
+.dist-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--green-bright);
+  line-height: 1;
+}
+.dist-unit {
+  font-size: 11px;
+  color: var(--green-accent);
+  letter-spacing: 1px;
+}
+
+.progress-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 20px 12px;
+  flex-shrink: 0;
+}
+.pdot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green-border);
+  transition: background 0.3s, transform 0.3s;
+}
+.pdot.done { background: var(--green-accent); }
+.pdot.current { background: var(--green-bright); transform: scale(1.3); }
+
+.compass-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.compass-outer {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  border: 1px solid var(--green-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.compass-inner {
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: var(--green-mid);
+  border: 1px solid var(--green-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle grid lines */
+.compass-inner::before {
+  content: '';
+  position: absolute;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 60%, var(--green-border) 60%, var(--green-border) 60.5%, transparent 60.5%),
+    radial-gradient(circle at 50% 50%, transparent 30%, var(--green-card) 30%, var(--green-card) 30.5%, transparent 30.5%);
+}
+
+.dir-label {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--green-border);
+}
+.dir-n { top: 10px; left: 50%; transform: translateX(-50%); color: var(--green-accent); }
+.dir-s { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.dir-e { right: 12px; top: 50%; transform: translateY(-50%); }
+.dir-w { left: 12px; top: 50%; transform: translateY(-50%); }
+
+.arrow-wrap {
+  position: absolute;
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1);
+  z-index: 2;
+}
+
+.compass-center {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--green-dark);
+  border: 2px solid var(--green-accent);
+  z-index: 3;
+  position: absolute;
+}
+
+.compass-accuracy {
+  position: absolute;
+  bottom: -28px;
+  font-size: 11px;
+  color: var(--green-border);
+  text-align: center;
+  width: 200px;
+}
+
+/* Photo hint */
+.photo-hint-bar {
+  background: var(--green-card);
+  border-top: 1px solid var(--green-border);
+  padding: 14px 16px;
+  flex-shrink: 0;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  max-height: 200px;
+}
+.photo-hint-bar.visible { transform: translateY(0); }
+
+.hint-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hint-img-wrap {
+  width: 90px; height: 70px;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--green-border);
+}
+.hint-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.hint-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--green-accent);
+}
+.hint-placeholder span {
+  font-size: 9px;
+  color: var(--green-border);
+  margin-top: 2px;
+  font-family: var(--font-display);
+  letter-spacing: 0.5px;
+}
+
+.hint-text-col {}
+.hint-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.hint-desc {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-bright);
+  line-height: 1.3;
+}
+
+.player-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px 20px;
+  flex-shrink: 0;
+  background: var(--green-mid);
+  border-top: 1px solid var(--green-border);
+}
+
+.nav-status {
+  font-size: 12px;
+  color: var(--green-accent);
+  flex: 1;
+}
+
+.hier-btn {
+  background: var(--green-accent);
+  color: var(--green-dark);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 22px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.hier-btn:active { transform: scale(0.96); }
+.hier-btn:disabled {
+  background: var(--green-border);
+  color: var(--green-accent);
+}
+
+/* ── PLAYER - OPDRACHT ── */
+#player-opdracht {
+  background: var(--cream);
+  color: #2a2a1a;
+}
+
+.opdracht-header {
+  background: var(--green-mid);
+  padding: 16px 20px 20px;
+  flex-shrink: 0;
+}
+
+.opdracht-eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.opdracht-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--green-bright);
+}
+
+.opdracht-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px;
+}
+
+.opdracht-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4a5a3a;
+  margin-bottom: 20px;
+  background: #eef5e8;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--green-accent);
+}
+
+/* Meerkeuzevraag */
+.mc-question {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #2a2a1a;
+  margin-bottom: 14px;
+}
+
+.mc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mc-opt {
+  padding: 14px 16px;
+  border: 2px solid #d0c8b0;
+  border-radius: var(--r-sm);
+  background: white;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #3a3a2a;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mc-opt:active { transform: scale(0.98); }
+.mc-opt.correct { border-color: #4a9a4a; background: #e8f5e8; color: #1a5a1a; }
+.mc-opt.wrong { border-color: var(--red); background: #fee8e8; color: #7a1a1a; }
+.mc-opt-letter {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #f0e8d8;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.mc-opt.correct .mc-opt-letter { background: #c0e8c0; }
+.mc-opt.wrong .mc-opt-letter { background: #f0c0c0; }
+
+/* Tel opdracht */
+.tel-input-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+.tel-minus, .tel-plus {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 2px solid #d0c8b0;
+  background: white;
+  font-size: 26px;
+  color: var(--green-accent);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.tel-value {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 900;
+  color: #2a2a1a;
+  min-width: 70px;
+  text-align: center;
+}
+.tel-check-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--green-accent);
+  border: none;
+  border-radius: var(--r);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--green-dark);
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* Foto opdracht */
+.foto-task {
+  border: 2px dashed #b0c898;
+  border-radius: var(--r);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.foto-task img { width: 100%; border-radius: 8px; }
+.foto-task-icon { font-size: 40px; margin-bottom: 8px; }
+.foto-task-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #6a8a5a;
+}
+.foto-task input {
+  position: absolute; top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;
+}
+
+.foto-klaar-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--green-accent);
+  border: none;
+  border-radius: var(--r);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--green-dark);
+  cursor: pointer;
+  display: none;
+}
+
+/* Feedback overlays */
+.feedback-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  border-radius: var(--r);
+}
+.feedback-overlay.show { opacity: 1; pointer-events: all; }
+.feedback-overlay.goed { background: rgba(74, 154, 74, 0.95); }
+.feedback-overlay.fout { background: rgba(208, 64, 64, 0.92); }
+.feedback-emoji { font-size: 72px; margin-bottom: 12px; animation: popIn 0.4s ease; }
+@keyframes popIn { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.feedback-text {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  text-align: center;
+}
+.feedback-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 6px;
+  text-align: center;
+}
+
+.verder-btn {
+  margin-top: 24px;
+  padding: 14px 32px;
+  background: white;
+  border: none;
+  border-radius: 24px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.feedback-overlay.goed .verder-btn { color: #2a5a2a; }
+.feedback-overlay.fout .verder-btn { color: #7a1a1a; }
+
+/* ── FINISH ── */
+#player-finish {
+  background: var(--green-mid);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  gap: 0;
+}
+
+.finish-trophy { font-size: 80px; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+.finish-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--green-bright);
+  margin-bottom: 8px;
+}
+.finish-sub { font-size: 14px; color: var(--green-accent); margin-bottom: 32px; line-height: 1.5; }
+
+.finish-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+.fstat {
+  background: var(--green-card);
+  border: 1px solid var(--green-border);
+  border-radius: var(--r);
+  padding: 16px;
+}
+.fstat-val {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--green-bright);
+}
+.fstat-lbl { font-size: 11px; color: var(--green-accent); margin-top: 2px; }
+
+.finish-home-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--green-accent);
+  border: none;
+  border-radius: var(--r);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #2a2a1a;
+  color: var(--green-bright);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 100;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── LOAD MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-sheet {
+  background: var(--cream);
+  border-radius: var(--r) var(--r) 0 0;
+  padding: 20px;
+  width: 100%;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: #2a2a1a;
+  margin-bottom: 16px;
+}
+.modal-close {
+  float: right;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #8a8a7a;
+}
+.route-item {
+  padding: 14px;
+  border: 1.5px solid #d0c8b0;
+  border-radius: var(--r-sm);
+  margin-bottom: 10px;
+  cursor: pointer;
+  background: white;
+}
+.route-item:active { background: #f0e8d8; }
+.route-item-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: #2a2a1a;
+}
+.route-item-meta {
+  font-size: 12px;
+  color: #8a8a7a;
+  margin-top: 3px;
+}
+.route-item-del {
+  float: right;
+  background: #fee0e0;
+  border: none;
+  border-radius: 4px;
+  color: var(--red);
+  font-size: 13px;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ── IMPORT CODE MODAL ── */
+#import-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+#import-modal.open { display: flex; }
+.import-sheet {
+  background: var(--cream);
+  border-radius: var(--r);
+  padding: 24px;
+  width: 100%;
+}
+.import-sheet h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: #2a2a1a;
+  margin-bottom: 12px;
+}
+#import-code-input {
+  font-size: 14px;
+  height: 120px;
+  margin-bottom: 12px;
+  font-family: monospace;
+}
+.import-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--green-accent);
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--green-dark);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.import-cancel {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #d0c8b0;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #6a6a5a;
+  cursor: pointer;
+}
+
+/* scrollbar hide */
+::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="screen active" id="home">
+  <div class="home-logo">🔍</div>
+  <div class="home-title">Speurtocht</div>
+  <div class="home-sub">Ontdek de wereld om je heen</div>
+
+  <button class="home-btn btn-play" onclick="openLoadModal()">▶ Route spelen</button>
+  <button class="home-btn btn-make" onclick="showMaker()">✏️ Nieuwe route maken</button>
+  <button class="home-btn btn-load" onclick="openImportModal()">📋 Route importeren (code)</button>
+</div>
+
+<!-- ══════════════ MAKER ══════════════ -->
+<div class="screen" id="maker">
+  <div class="maker-header">
+    <button class="back-btn" onclick="showHome()">←</button>
+    <div class="maker-header-title">Route maken</div>
+    <button class="save-btn" onclick="saveRoute()">Opslaan</button>
+  </div>
+  <div class="maker-scroll">
+    <div class="field-label">Naam van de route</div>
+    <input type="text" id="route-name" placeholder="bijv. Speurtocht bij het park" maxlength="60">
+
+    <div class="field-label">Leeftijd kinderen</div>
+    <select id="route-age">
+      <option value="young">Jong (4–7 jaar)</option>
+      <option value="mixed" selected>Gemengd (6–10 jaar)</option>
+      <option value="older">Ouder (9–12 jaar)</option>
+    </select>
+
+    <div class="field-label">Checkpoints</div>
+    <div id="checkpoints-list"></div>
+    <button class="add-cp-btn" onclick="addCheckpoint()">＋ Checkpoint toevoegen</button>
+  </div>
+</div>
+
+<!-- ══════════════ PLAYER - NAVIGATIE ══════════════ -->
+<div class="screen" id="player-nav">
+  <div class="player-topbar">
+    <div class="cp-info">
+      <div class="cp-info-label">Op weg naar</div>
+      <div class="cp-info-name" id="pnav-name">Checkpoint 1</div>
+    </div>
+    <div class="dist-display">
+      <div class="dist-num" id="pnav-dist">–</div>
+      <div class="dist-unit">meter</div>
+    </div>
+  </div>
+
+  <div class="progress-dots" id="progress-dots"></div>
+
+  <div class="compass-wrap">
+    <div class="compass-outer">
+      <div class="compass-inner" id="compass-inner">
+        <span class="dir-label dir-n">N</span>
+        <span class="dir-label dir-s">Z</span>
+        <span class="dir-label dir-e">O</span>
+        <span class="dir-label dir-w">W</span>
+
+        <div class="arrow-wrap" id="arrow-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100" fill="none">
+            <polygon points="50,12 63,75 50,64 37,75" fill="#7ecf7e"/>
+            <polygon points="50,88 63,75 50,64 37,75" fill="#1a2b1a" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="compass-center"></div>
+        <div class="compass-accuracy" id="compass-accuracy"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photo-hint-bar" id="photo-hint-bar">
+    <div class="hint-eyebrow">📍 Je bent er bijna! Zoek dit:</div>
+    <div class="hint-row" style="margin-top:8px;">
+      <div class="hint-img-wrap" id="hint-img-wrap">
+        <div class="hint-placeholder">
+          <span style="font-size:28px;">📷</span>
+          <span>geen foto</span>
+        </div>
+      </div>
+      <div class="hint-text-col">
+        <div class="hint-desc" id="hint-desc">Zoek de locatie</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="player-bottom">
+    <div class="nav-status" id="nav-status">GPS zoeken…</div>
+    <button class="hier-btn" id="hier-btn" onclick="onHierGevonden()">Gevonden! ✓</button>
+  </div>
+</div>
+
+<!-- ══════════════ PLAYER - OPDRACHT ══════════════ -->
+<div class="screen" id="player-opdracht">
+  <div class="opdracht-header">
+    <div class="opdracht-eyebrow" id="opdracht-eyebrow">Checkpoint 1</div>
+    <div class="opdracht-title" id="opdracht-title">Opdracht</div>
+  </div>
+
+  <div class="opdracht-body" id="opdracht-body">
+    <!-- dynamisch gevuld -->
+  </div>
+
+  <div class="feedback-overlay goed" id="feedback-goed">
+    <div class="feedback-emoji">🎉</div>
+    <div class="feedback-text">Goed gedaan!</div>
+    <div class="feedback-sub" id="feedback-sub-goed"></div>
+    <button class="verder-btn" onclick="nextCheckpoint()">Verder →</button>
+  </div>
+
+  <div class="feedback-overlay fout" id="feedback-fout">
+    <div class="feedback-emoji">😅</div>
+    <div class="feedback-text">Niet helemaal…</div>
+    <div class="feedback-sub">Probeer het nog eens!</div>
+    <button class="verder-btn" onclick="hideFeedback()">Nog een keer</button>
+  </div>
+</div>
+
+<!-- ══════════════ FINISH ══════════════ -->
+<div class="screen" id="player-finish">
+  <div class="finish-trophy">🏆</div>
+  <div class="finish-title">Gelukt!</div>
+  <div class="finish-sub" id="finish-sub">Jullie hebben alle checkpoints gevonden!</div>
+  <div class="finish-stats">
+    <div class="fstat">
+      <div class="fstat-val" id="fstat-time">–</div>
+      <div class="fstat-lbl">Tijd</div>
+    </div>
+    <div class="fstat">
+      <div class="fstat-val" id="fstat-cp">–</div>
+      <div class="fstat-lbl">Checkpoints</div>
+    </div>
+    <div class="fstat">
+      <div class="fstat-val" id="fstat-score">–</div>
+      <div class="fstat-lbl">Score</div>
+    </div>
+    <div class="fstat">
+      <div class="fstat-val" id="fstat-dist">–</div>
+      <div class="fstat-lbl">Gelopen</div>
+    </div>
+  </div>
+  <button class="finish-home-btn" onclick="showHome()">🏠 Terug naar start</button>
+</div>
+
+<!-- ══════════════ MODALS ══════════════ -->
+<div class="modal-overlay" id="load-modal" onclick="closeLoadModal(event)">
+  <div class="modal-sheet">
+    <button class="modal-close" onclick="closeLoadModal()">✕</button>
+    <div class="modal-title">Opgeslagen routes</div>
+    <div id="routes-list">
+      <p style="color:#8a8a7a; font-size:14px;">Nog geen routes opgeslagen.</p>
+    </div>
+  </div>
+</div>
+
+<div id="import-modal" onclick="closeImportModal(event)">
+  <div class="import-sheet">
+    <h3>Route importeren</h3>
+    <p style="font-size:13px; color:#6a6a5a; margin-bottom:12px;">Plak hier de routecode die je ontvangen hebt:</p>
+    <textarea id="import-code-input" placeholder="Plak de code hier..."></textarea>
+    <button class="import-btn" onclick="importRoute()">Importeren</button>
+    <button class="import-cancel" onclick="closeImportModal()">Annuleren</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════
+//  STATE
+// ══════════════════════════════
+let currentRoute = null;
+let currentCpIndex = 0;
+let watchId = null;
+let deviceHeading = null;
+let lastPos = null;
+let startTime = null;
+let totalDistWalked = 0;
+let score = 0;
+let maxScore = 0;
+let answerLocked = false;
+let telValue = 0;
+let photoTaken = false;
+
+// ══════════════════════════════
+//  SCREENS
+// ══════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showHome() {
+  stopGPS();
+  showScreen('home');
+}
+function showMaker() {
+  initMaker();
+  showScreen('maker');
+}
+
+// ══════════════════════════════
+//  MAKER
+// ══════════════════════════════
+let makerCheckpoints = [];
+
+function initMaker() {
+  makerCheckpoints = [{ id: Date.now(), lat: null, lng: null, name: '', hint: '', photo: null, puzzle: { type: 'mc', question: '', options: ['', '', '', ''], answer: 0, telAnswer: null } }];
+  document.getElementById('route-name').value = '';
+  renderMaker();
+}
+
+function addCheckpoint() {
+  makerCheckpoints.push({ id: Date.now(), lat: null, lng: null, name: '', hint: '', photo: null, puzzle: { type: 'mc', question: '', options: ['', '', '', ''], answer: 0, telAnswer: null } });
+  renderMaker();
+  setTimeout(() => {
+    const list = document.getElementById('checkpoints-list');
+    list.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function removeCheckpoint(id) {
+  if (makerCheckpoints.length <= 1) { showToast('Je hebt minimaal 1 checkpoint nodig'); return; }
+  makerCheckpoints = makerCheckpoints.filter(c => c.id !== id);
+  renderMaker();
+}
+
+function renderMaker() {
+  const list = document.getElementById('checkpoints-list');
+  list.innerHTML = '';
+  makerCheckpoints.forEach((cp, i) => {
+    const div = document.createElement('div');
+    div.className = 'checkpoint-maker';
+    div.innerHTML = `
+      <div class="checkpoint-maker-header">
+        <div class="cp-num-badge">${i+1}</div>
+        <div class="cp-maker-title">Checkpoint ${i+1}</div>
+        <button class="del-cp-btn" onclick="removeCheckpoint(${cp.id})">✕</button>
+      </div>
+
+      <div class="field-label">Naam van dit checkpoint</div>
+      <input type="text" placeholder="bijv. De houten brug" value="${cp.name}"
+        onchange="updateCp(${cp.id}, 'name', this.value)">
+
+      <div class="field-label">📍 GPS-locatie</div>
+      <button class="gps-btn" onclick="grabGPS(${cp.id}, this)">
+        📡 Gebruik huidige locatie
+      </button>
+      <div class="gps-status" id="gps-status-${cp.id}">
+        ${cp.lat ? `✅ ${cp.lat.toFixed(5)}, ${cp.lng.toFixed(5)}` : 'Nog geen locatie vastgelegd'}
+      </div>
+
+      <div class="field-label">📸 Foto-hint (wat moeten ze zoeken?)</div>
+      <div class="photo-picker" id="photo-picker-${cp.id}" onclick="triggerPhotoPicker(${cp.id})">
+        ${cp.photo
+          ? `<img src="${cp.photo}" alt="hint foto">`
+          : `<div class="photo-picker-label">📷 Tik om foto te maken of te kiezen</div>`
+        }
+        <input type="file" accept="image/*" capture="environment"
+          onchange="handleMakerPhoto(${cp.id}, this)" onclick="event.stopPropagation()">
+      </div>
+
+      <div class="field-label">💬 Beschrijving (wat zien ze hier?)</div>
+      <input type="text" placeholder="bijv. Zoek de rode voordeur" value="${cp.hint}"
+        onchange="updateCp(${cp.id}, 'hint', this.value)">
+
+      <div class="field-label">🧩 Opdracht type</div>
+      <div class="puzzle-type-btns">
+        <button class="ptype-btn ${cp.puzzle.type==='mc'?'active':''}"
+          onclick="setPuzzleType(${cp.id}, 'mc')">🔤 Meerkeuzevraag</button>
+        <button class="ptype-btn ${cp.puzzle.type==='tel'?'active':''}"
+          onclick="setPuzzleType(${cp.id}, 'tel')">🔢 Tel iets</button>
+        <button class="ptype-btn ${cp.puzzle.type==='foto'?'active':''}"
+          onclick="setPuzzleType(${cp.id}, 'foto')">📷 Maak een foto</button>
+        <button class="ptype-btn ${cp.puzzle.type==='vrij'?'active':''}"
+          onclick="setPuzzleType(${cp.id}, 'vrij')">✍️ Doe iets</button>
+      </div>
+
+      <div id="puzzle-fields-${cp.id}">
+        ${renderPuzzleFields(cp)}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function triggerPhotoPicker(id) {
+  // handled by the file input's own click
+}
+
+function renderPuzzleFields(cp) {
+  if (cp.puzzle.type === 'mc') {
+    const letters = ['A','B','C','D'];
+    return `
+      <input type="text" placeholder="Vraag, bijv: Hoeveel ramen telt dit huis?" value="${cp.puzzle.question}"
+        onchange="updatePuzzle(${cp.id}, 'question', this.value)" style="margin-bottom:8px;">
+      ${cp.puzzle.options.map((opt, i) => `
+        <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;">
+          <div style="width:24px;height:24px;border-radius:50%;background:${cp.puzzle.answer===i?'#4a9a4a':'#d0c8b0'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:${cp.puzzle.answer===i?'white':'#6a6a5a'};flex-shrink:0;cursor:pointer;"
+            onclick="updatePuzzle(${cp.id},'answer',${i})">${letters[i]}</div>
+          <input type="text" placeholder="Antwoord ${letters[i]}${i===0?' (correct)':''}" value="${opt}"
+            onchange="updatePuzzleOption(${cp.id}, ${i}, this.value)"
+            style="flex:1;">
+        </div>
+      `).join('')}
+      <div style="font-size:11px;color:#8a8a7a;margin-top:4px;">Tik op de letter om het juiste antwoord te kiezen (nu: ${letters[cp.puzzle.answer]})</div>
+    `;
+  } else if (cp.puzzle.type === 'tel') {
+    return `
+      <input type="text" placeholder="Wat moeten ze tellen? bijv: de treden van de trap"
+        value="${cp.puzzle.question}" onchange="updatePuzzle(${cp.id}, 'question', this.value)" style="margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:13px;color:#6a6a5a;">Juist antwoord:</span>
+        <input type="number" min="0" max="999" value="${cp.puzzle.telAnswer||''}"
+          onchange="updatePuzzle(${cp.id},'telAnswer', parseInt(this.value))"
+          style="width:80px;">
+      </div>
+    `;
+  } else if (cp.puzzle.type === 'foto') {
+    return `<input type="text" placeholder="Opdracht, bijv: Maak een groepsselfie op de brug"
+      value="${cp.puzzle.question}" onchange="updatePuzzle(${cp.id},'question',this.value)">`;
+  } else if (cp.puzzle.type === 'vrij') {
+    return `<input type="text" placeholder="Opdracht, bijv: Doe alsof je een boom bent"
+      value="${cp.puzzle.question}" onchange="updatePuzzle(${cp.id},'question',this.value)">`;
+  }
+  return '';
+}
+
+function updateCp(id, field, val) {
+  const cp = makerCheckpoints.find(c => c.id === id);
+  if (cp) cp[field] = val;
+}
+
+function updatePuzzle(id, field, val) {
+  const cp = makerCheckpoints.find(c => c.id === id);
+  if (cp) { cp.puzzle[field] = val; renderMaker(); }
+}
+
+function updatePuzzleOption(id, idx, val) {
+  const cp = makerCheckpoints.find(c => c.id === id);
+  if (cp) cp.puzzle.options[idx] = val;
+}
+
+function setPuzzleType(id, type) {
+  const cp = makerCheckpoints.find(c => c.id === id);
+  if (cp) { cp.puzzle.type = type; renderMaker(); }
+}
+
+function grabGPS(id, btn) {
+  btn.textContent = '📡 Locatie zoeken…';
+  btn.disabled = true;
+  if (!navigator.geolocation) {
+    showToast('GPS niet beschikbaar op dit apparaat');
+    btn.textContent = '📡 Gebruik huidige locatie';
+    btn.disabled = false;
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(pos => {
+    const cp = makerCheckpoints.find(c => c.id === id);
+    if (cp) {
+      cp.lat = pos.coords.latitude;
+      cp.lng = pos.coords.longitude;
+    }
+    document.getElementById(`gps-status-${id}`).textContent =
+      `✅ ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+    btn.textContent = '✅ Locatie vastgelegd';
+    btn.style.background = '#c0e8c0';
+    btn.style.color = '#1a5a1a';
+    showToast('GPS-locatie vastgelegd!');
+  }, err => {
+    showToast('GPS mislukt. Probeer opnieuw.');
+    btn.textContent = '📡 Gebruik huidige locatie';
+    btn.disabled = false;
+  }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+function handleMakerPhoto(id, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    // Resize to max 800px to keep storage manageable
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 800;
+      let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+      const cp = makerCheckpoints.find(c => c.id === id);
+      if (cp) cp.photo = dataUrl;
+      renderMaker();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveRoute() {
+  const name = document.getElementById('route-name').value.trim();
+  if (!name) { showToast('Geef de route een naam'); return; }
+  const missing = makerCheckpoints.find(cp => !cp.lat);
+  if (missing) { showToast('Leg voor elk checkpoint een GPS-locatie vast'); return; }
+  const noName = makerCheckpoints.find(cp => !cp.name.trim());
+  if (noName) { showToast('Geef elk checkpoint een naam'); return; }
+
+  const route = {
+    id: Date.now(),
+    name,
+    age: document.getElementById('route-age').value,
+    created: new Date().toLocaleDateString('nl-NL'),
+    checkpoints: makerCheckpoints.map(cp => ({ ...cp }))
+  };
+
+  const routes = getSavedRoutes();
+  routes.push(route);
+  localStorage.setItem('speurtocht_routes', JSON.stringify(routes));
+  showToast('Route opgeslagen! 🎉');
+  setTimeout(() => showHome(), 1000);
+}
+
+// ══════════════════════════════
+//  LOAD / ROUTES
+// ══════════════════════════════
+function getSavedRoutes() {
+  try { return JSON.parse(localStorage.getItem('speurtocht_routes') || '[]'); }
+  catch(e) { return []; }
+}
+
+function openLoadModal() {
+  const routes = getSavedRoutes();
+  const list = document.getElementById('routes-list');
+  if (!routes.length) {
+    list.innerHTML = '<p style="color:#8a8a7a;font-size:14px;">Nog geen routes opgeslagen.<br>Maak eerst een route aan.</p>';
+  } else {
+    list.innerHTML = routes.map(r => `
+      <div class="route-item" onclick="startRoute(${r.id})">
+        <button class="route-item-del" onclick="event.stopPropagation();deleteRoute(${r.id})">✕ wis</button>
+        <div class="route-item-name">${r.name}</div>
+        <div class="route-item-meta">${r.checkpoints.length} checkpoints · Aangemaakt ${r.created}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('load-modal').classList.add('open');
+}
+
+function closeLoadModal(e) {
+  if (!e || e.target === document.getElementById('load-modal')) {
+    document.getElementById('load-modal').classList.remove('open');
+  }
+}
+
+function deleteRoute(id) {
+  const routes = getSavedRoutes().filter(r => r.id !== id);
+  localStorage.setItem('speurtocht_routes', JSON.stringify(routes));
+  openLoadModal();
+}
+
+// ── Import / Export (JSON code) ──
+function openImportModal() { document.getElementById('import-modal').classList.add('open'); }
+function closeImportModal(e) {
+  if (!e || e.target === document.getElementById('import-modal')) {
+    document.getElementById('import-modal').classList.remove('open');
+    document.getElementById('import-code-input').value = '';
+  }
+}
+
+function importRoute() {
+  const raw = document.getElementById('import-code-input').value.trim();
+  try {
+    const route = JSON.parse(atob(raw));
+    if (!route.name || !route.checkpoints) throw new Error('Ongeldig formaat');
+    route.id = Date.now();
+    route.created = new Date().toLocaleDateString('nl-NL');
+    const routes = getSavedRoutes();
+    routes.push(route);
+    localStorage.setItem('speurtocht_routes', JSON.stringify(routes));
+    closeImportModal();
+    showToast('Route geïmporteerd! 🎉');
+  } catch(e) {
+    showToast('Ongeldige code. Controleer of je de volledige code hebt geplakt.');
+  }
+}
+
+// ══════════════════════════════
+//  PLAYER - START
+// ══════════════════════════════
+function startRoute(id) {
+  const routes = getSavedRoutes();
+  currentRoute = routes.find(r => r.id === id);
+  if (!currentRoute) { showToast('Route niet gevonden'); return; }
+  closeLoadModal();
+
+  currentCpIndex = 0;
+  score = 0;
+  maxScore = 0;
+  totalDistWalked = 0;
+  startTime = Date.now();
+
+  currentRoute.checkpoints.forEach(cp => {
+    if (cp.puzzle.type === 'mc') maxScore += 10;
+    else if (cp.puzzle.type === 'tel') maxScore += 10;
+    else maxScore += 5;
+  });
+
+  renderProgressDots();
+  startNavTo(currentCpIndex);
+  showScreen('player-nav');
+}
+
+// ══════════════════════════════
+//  NAVIGATIE
+// ══════════════════════════════
+function startNavTo(idx) {
+  const cp = currentRoute.checkpoints[idx];
+  document.getElementById('pnav-name').textContent = cp.name;
+  document.getElementById('pnav-dist').textContent = '–';
+  document.getElementById('nav-status').textContent = 'GPS zoeken…';
+  document.getElementById('hier-btn').disabled = false;
+
+  // reset hint
+  document.getElementById('photo-hint-bar').classList.remove('visible');
+
+  // Set hint content
+  document.getElementById('hint-desc').textContent = cp.hint || 'Zoek de locatie';
+  const imgWrap = document.getElementById('hint-img-wrap');
+  if (cp.photo) {
+    imgWrap.innerHTML = `<img src="${cp.photo}" alt="hint foto">`;
+  } else {
+    imgWrap.innerHTML = `<div class="hint-placeholder"><span style="font-size:28px">📷</span><span>geen foto</span></div>`;
+  }
+
+  renderProgressDots();
+  startGPS();
+}
+
+function renderProgressDots() {
+  const dots = document.getElementById('progress-dots');
+  const total = currentRoute?.checkpoints?.length || 0;
+  dots.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'pdot' + (i < currentCpIndex ? ' done' : i === currentCpIndex ? ' current' : '');
+    dots.appendChild(d);
+  }
+}
+
+function startGPS() {
+  stopGPS();
+  if (!navigator.geolocation) {
+    document.getElementById('nav-status').textContent = 'GPS niet beschikbaar';
+    return;
+  }
+  watchId = navigator.geolocation.watchPosition(onGPSUpdate, onGPSError, {
+    enableHighAccuracy: true, maximumAge: 2000, timeout: 10000
+  });
+
+  // Device orientation for compass
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) {
+    DeviceOrientationEvent.requestPermission().then(s => {
+      if (s === 'granted') window.addEventListener('deviceorientationabsolute', onOrientation, true);
+    }).catch(() => {});
+  } else {
+    window.addEventListener('deviceorientationabsolute', onOrientation, true);
+    window.addEventListener('deviceorientation', onOrientation, true);
+  }
+}
+
+function stopGPS() {
+  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  window.removeEventListener('deviceorientationabsolute', onOrientation, true);
+  window.removeEventListener('deviceorientation', onOrientation, true);
+}
+
+function onGPSUpdate(pos) {
+  const cp = currentRoute?.checkpoints?.[currentCpIndex];
+  if (!cp) return;
+
+  const lat = pos.coords.latitude;
+  const lng = pos.coords.longitude;
+  const acc = Math.round(pos.coords.accuracy);
+
+  if (lastPos) {
+    totalDistWalked += haversine(lastPos.lat, lastPos.lng, lat, lng);
+  }
+  lastPos = { lat, lng };
+
+  const dist = Math.round(haversine(lat, lng, cp.lat, cp.lng));
+  document.getElementById('pnav-dist').textContent = dist;
+  document.getElementById('nav-status').textContent = `Nauwkeurigheid: ±${acc}m`;
+  document.getElementById('compass-accuracy').textContent = acc > 20 ? `GPS ±${acc}m` : '';
+
+  // Show photo hint under 50m
+  if (dist < 50) {
+    document.getElementById('photo-hint-bar').classList.add('visible');
+  } else {
+    document.getElementById('photo-hint-bar').classList.remove('visible');
+  }
+
+  // Arrow: bearing to target
+  const bearing = getBearing(lat, lng, cp.lat, cp.lng);
+  const arrowDeg = deviceHeading !== null ? bearing - deviceHeading : bearing;
+  document.getElementById('arrow-wrap').style.transform = `rotate(${arrowDeg}deg)`;
+
+  // Auto-arrive under 15m
+  if (dist < 15) {
+    document.getElementById('nav-status').textContent = '📍 Je bent er!';
+  }
+}
+
+function onGPSError(err) {
+  document.getElementById('nav-status').textContent = 'GPS fout — zorg dat locatie aan staat';
+}
+
+function onOrientation(e) {
+  let heading = null;
+  if (e.webkitCompassHeading !== undefined) {
+    heading = e.webkitCompassHeading;
+  } else if (e.absolute && e.alpha !== null) {
+    heading = 360 - e.alpha;
+  } else if (e.alpha !== null) {
+    heading = 360 - e.alpha;
+  }
+  if (heading !== null) deviceHeading = heading;
+}
+
+function onHierGevonden() {
+  stopGPS();
+  showOpdracht(currentCpIndex);
+}
+
+// ══════════════════════════════
+//  OPDRACHT
+// ══════════════════════════════
+function showOpdracht(idx) {
+  const cp = currentRoute.checkpoints[idx];
+  answerLocked = false;
+  telValue = 0;
+  photoTaken = false;
+
+  document.getElementById('opdracht-eyebrow').textContent = `Checkpoint ${idx + 1} van ${currentRoute.checkpoints.length}`;
+  document.getElementById('opdracht-title').textContent = cp.name;
+  document.getElementById('feedback-goed').classList.remove('show');
+  document.getElementById('feedback-fout').classList.remove('show');
+
+  const body = document.getElementById('opdracht-body');
+  const p = cp.puzzle;
+
+  let html = `<div class="opdracht-desc">${p.question || 'Kijk goed om je heen!'}</div>`;
+
+  if (p.type === 'mc' && p.options.some(o => o.trim())) {
+    const letters = ['A','B','C','D'];
+    html += `<div class="mc-options">` +
+      p.options.filter(o => o.trim()).map((opt, i) => `
+        <button class="mc-opt" id="mc-opt-${i}" onclick="checkMC(${i}, ${p.answer})">
+          <div class="mc-opt-letter">${letters[i]}</div>
+          ${opt}
+        </button>
+      `).join('') + `</div>`;
+  } else if (p.type === 'tel') {
+    html += `
+      <div class="tel-input-wrap">
+        <button class="tel-minus" onclick="changeTel(-1)">−</button>
+        <div class="tel-value" id="tel-val">0</div>
+        <button class="tel-plus" onclick="changeTel(1)">+</button>
+      </div>
+      <button class="tel-check-btn" onclick="checkTel(${p.telAnswer})">Controleer</button>
+    `;
+  } else if (p.type === 'foto') {
+    html += `
+      <div class="foto-task" id="foto-task">
+        <div class="foto-task-icon">📷</div>
+        <div class="foto-task-label">Tik om een foto te maken</div>
+        <input type="file" accept="image/*" capture="environment" onchange="onFotoTaken(this)">
+      </div>
+      <button class="foto-klaar-btn" id="foto-klaar-btn" onclick="fotoKlaar()">Foto gemaakt! ✓</button>
+    `;
+  } else if (p.type === 'vrij') {
+    html += `
+      <div style="text-align:center;padding:24px 0;">
+        <div style="font-size:48px;margin-bottom:12px;">🎭</div>
+        <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:#4a5a3a;margin-bottom:24px;">${p.question}</div>
+      </div>
+      <button class="tel-check-btn" onclick="vrijKlaar()">Klaar! ✓</button>
+    `;
+  } else {
+    // fallback: no puzzle configured
+    html += `<button class="tel-check-btn" onclick="vrijKlaar()">Verder →</button>`;
+  }
+
+  body.innerHTML = html;
+  showScreen('player-opdracht');
+}
+
+function checkMC(chosen, correct) {
+  if (answerLocked) return;
+  answerLocked = true;
+  const btns = document.querySelectorAll('.mc-opt');
+  btns.forEach((b, i) => {
+    if (i === correct) b.classList.add('correct');
+    else if (i === chosen && chosen !== correct) b.classList.add('wrong');
+    b.disabled = true;
+  });
+  if (chosen === correct) {
+    score += 10;
+    showFeedbackGoed('Super! +10 punten 🌟');
+  } else {
+    showFeedbackFout();
+  }
+}
+
+function changeTel(delta) {
+  if (answerLocked) return;
+  telValue = Math.max(0, telValue + delta);
+  document.getElementById('tel-val').textContent = telValue;
+}
+
+function checkTel(correct) {
+  if (answerLocked) return;
+  answerLocked = true;
+  if (telValue === correct) {
+    score += 10;
+    showFeedbackGoed(`Precies goed: ${correct}! +10 punten 🌟`);
+  } else {
+    answerLocked = false; // allow retry
+    showFeedbackFout();
+  }
+}
+
+function onFotoTaken(input) {
+  if (!input.files[0]) return;
+  photoTaken = true;
+  const task = document.getElementById('foto-task');
+  const reader = new FileReader();
+  reader.onload = e => {
+    task.innerHTML = `<img src="${e.target.result}" alt="genomen foto">`;
+  };
+  reader.readAsDataURL(input.files[0]);
+  document.getElementById('foto-klaar-btn').style.display = 'block';
+}
+
+function fotoKlaar() {
+  score += 5;
+  showFeedbackGoed('Mooie foto! +5 punten 📸');
+}
+
+function vrijKlaar() {
+  score += 5;
+  showFeedbackGoed('Geweldig gedaan! +5 punten ⭐');
+}
+
+function showFeedbackGoed(sub) {
+  document.getElementById('feedback-sub-goed').textContent = sub;
+  document.getElementById('feedback-goed').classList.add('show');
+}
+function showFeedbackFout() {
+  document.getElementById('feedback-fout').classList.add('show');
+}
+function hideFeedback() {
+  document.getElementById('feedback-goed').classList.remove('show');
+  document.getElementById('feedback-fout').classList.remove('show');
+  answerLocked = false;
+}
+
+function nextCheckpoint() {
+  currentCpIndex++;
+  if (currentCpIndex >= currentRoute.checkpoints.length) {
+    showFinish();
+  } else {
+    renderProgressDots();
+    startNavTo(currentCpIndex);
+    showScreen('player-nav');
+  }
+}
+
+// ══════════════════════════════
+//  FINISH
+// ══════════════════════════════
+function showFinish() {
+  const elapsed = Math.round((Date.now() - startTime) / 60000);
+  document.getElementById('fstat-time').textContent = elapsed + ' min';
+  document.getElementById('fstat-cp').textContent = currentRoute.checkpoints.length + '/' + currentRoute.checkpoints.length;
+  document.getElementById('fstat-score').textContent = score + '/' + maxScore;
+  document.getElementById('fstat-dist').textContent = Math.round(totalDistWalked) + 'm';
+  document.getElementById('finish-sub').textContent =
+    `Jullie hebben de route "${currentRoute.name}" voltooid!`;
+  stopGPS();
+  showScreen('player-finish');
+}
+
+// ══════════════════════════════
+//  GEO UTILS
+// ══════════════════════════════
+function haversine(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 +
+            Math.cos(lat1*Math.PI/180) * Math.cos(lat2*Math.PI/180) * Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+
+function getBearing(lat1, lng1, lat2, lng2) {
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const φ1 = lat1 * Math.PI / 180;
+  const φ2 = lat2 * Math.PI / 180;
+  const y = Math.sin(dLng) * Math.cos(φ2);
+  const x = Math.cos(φ1)*Math.sin(φ2) - Math.sin(φ1)*Math.cos(φ2)*Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+// ══════════════════════════════
+//  TOAST
+// ══════════════════════════════
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ══════════════════════════════
+//  INIT
+// ══════════════════════════════
+// Register service worker for offline
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
